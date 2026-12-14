@@ -104,7 +104,7 @@ services:
       ]
 
   omniq-python:
-    image: python:3.12-slim
+    image: python:3.12.16-slim
     working_dir: /workspace/omniq-python
     environment:
       PYTHONUNBUFFERED: "1"
@@ -121,13 +121,13 @@ services:
       [
         "sh",
         "-lc",
-        "pip install --no-cache-dir -e /workspace/omniq-python && tail -f /dev/null"
+        "python -m pip install --no-cache-dir --upgrade pip==26.3.1 && pip install --no-cache-dir -e /workspace/omniq-python && tail -f /dev/null"
       ]
     tty: true
     stdin_open: true
 
   omniq-node:
-    image: node:22-alpine
+    image: node:22.24.0-alpine
     working_dir: /workspace/omniq-node
     environment:
       NODE_ENV: development
@@ -152,7 +152,7 @@ services:
     stdin_open: true
 
   omniq-go:
-    image: golang:1.24-alpine
+    image: golang:1.26.12-alpine
     working_dir: /workspace/omniq-go
     volumes:
       - ./:/workspace/omniq

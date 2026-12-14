@@ -34,7 +34,7 @@ You can run OmniQ using one of the existing implementations:
 - **Node.js:** https://github.com/not-empty/omniq-node
 - **PHP:** https://github.com/not-empty/omniq-php  
 
-Or implement it yourself in any language capable of executing Lua scripts against the backing datastore (typically Redis).
+Or implement it yourself in any language capable of executing Lua scripts against the backing datastore (typically Redis/Valkey).
 
 ------------------------------------------------------------------------------
 

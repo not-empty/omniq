@@ -236,7 +236,7 @@ main() {
 
   echo "Results directory: $RESULTS_DIR"
   echo "Ensuring Docker services are up..."
-  (cd "$ROOT_DIR" && docker compose up -d omniq-redis omniq-redis-c1 omniq-redis-c2 omniq-redis-c3 omniq-redis-cluster-init omniq-python omniq-node omniq-go omniq-php >/dev/null)
+  (cd "$ROOT_DIR" && docker compose up -d --build omniq-redis omniq-redis-c1 omniq-redis-c2 omniq-redis-c3 omniq-redis-cluster-init omniq-python omniq-node omniq-go omniq-php >/dev/null)
 
   local scenarios=()
   while IFS= read -r line; do
